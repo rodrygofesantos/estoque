@@ -31,7 +31,7 @@
 //  "readline" é um módulo que já vem com o Node.js (não precisa instalar).
 //  Ele serve para LER o que o usuário digita no terminal.
 //  Pense nele como o "ouvido" do programa.
-const readline = require('readline');
+import readline from 'node:readline';
 
 //  Aqui criamos a "interface" de leitura, dizendo de onde ler (o teclado,
 //  process.stdin = standard input) e para onde escrever (a tela,
@@ -177,17 +177,17 @@ async function fluxoAdicionar() {
   //  Validação: os dois precisam ser números válidos e não negativos.
   //  Number.isNaN(x) responde "x é 'não é número'?".
   if (Number.isNaN(quantidade) || quantidade < 0) {
-    console.log('❌ Quantidade inválida.');
+    console.log('Quantidade inválida.');
     return;
   }
   if (Number.isNaN(preco) || preco < 0) {
-    console.log('❌ Preço inválido.');
+    console.log('Preço inválido.');
     return;
   }
 
   //  Tudo certo: chamamos a regra de negócio para criar o item.
   const item = adicionarItem(nome.trim(), quantidade, preco);
-  console.log(`✅ Item adicionado com id ${item.id}.`);
+  console.log(`Item adicionado com id ${item.id}.`);
 }
 
 //  Fluxo de remover item: pergunta o id e chama a regra.
@@ -197,9 +197,9 @@ async function fluxoRemover() {
   const removido = removerItemPorId(id);
 
   if (removido) {
-    console.log('✅ Item removido.');
+    console.log('Item removido.');
   } else {
-    console.log('❌ Não existe item com esse id.');
+    console.log('Não existe item com esse id.');
   }
 }
 
@@ -207,7 +207,7 @@ async function fluxoRemover() {
 function fluxoListar() {
   //  Se o array está vazio, avisamos e paramos por aqui.
   if (estoque.length === 0) {
-    console.log('📦 Estoque vazio.');
+    console.log('Estoque vazio.');
     return;
   }
 
@@ -266,11 +266,11 @@ async function principal() {
         break;
       case '5':
         sair = true; // muda a condição para o while parar
-        console.log('👋 Até logo! (os dados em memória serão perdidos)');
+        console.log('Até logo! (os dados em memória serão perdidos)');
         break;
       default:
         //  Cai aqui se digitou qualquer coisa fora de 1 a 5.
-        console.log('❌ Opção inválida. Digite um número de 1 a 5.');
+        console.log('Opção inválida. Digite um número de 1 a 5.');
     }
   }
 
