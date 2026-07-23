@@ -1,10 +1,17 @@
 # Gerenciador de Estoque
 
-Este projeto é um gerenciador de estoque em memória escrito em Node.js. Ele permite adicionar, remover e listar itens, além de mostrar estatísticas do estoque. Os dados são mantidos apenas na memória; ao fechar o programa, tudo é perdido.
+Este projeto contém duas implementações separadas do gerenciador de estoque em Node.js:
+
+- `src/estoque.js` — Guia 1: estoque em memória (sem persistência)
+- `src/index.js` — Guia 2: persistência em arquivo CSV (`dados/estoque.csv`)
+
+O arquivo `dados/estoque.csv` guarda todos os itens do estoque entre execuções. A versão de Guia 1 serve como referência histórica do programa em memória.
 
 ## O que foi realizado
 
-- Criado um menu de terminal com opções para:
+### Guia 1 — Estoque em memória (`src/estoque.js`)
+
+- Criado menu de terminal com opções para:
   - adicionar itens ao estoque
   - remover itens pelo id
   - listar itens cadastrados
@@ -17,19 +24,37 @@ Este projeto é um gerenciador de estoque em memória escrito em Node.js. Ele pe
   - quantidade
   - preço unitário
 - Validação básica de entrada no terminal para evitar campos vazios e valores inválidos.
-- Cálculo de estatísticas usando `reduce`:
-  - número de itens diferentes
-  - quantidade total de peças
-  - valor total do estoque
-- Criado `src/index.js` como ponto de entrada do programa.
+- Cálculo de estatísticas usando `reduce`.
+
+### Guia 2 — Estoque com persistência CSV (`src/index.js`)
+
+- Separação em módulos:
+  - `src/model.js` — cria e valida objetos de item
+  - `src/repository.js` — lê e grava `dados/estoque.csv`
+  - `src/service.js` — regra de negócio independente da origem dos dados
+  - `src/controller.js` — expõe funções usadas pela interface
+  - `src/index.js` — menu e interação com o usuário
+- Implementado carregamento assíncrono do CSV com `async`/`await`.
+- Tratamento de erro para arquivo não existir: inicia estoque vazio.
+- Persiste o estoque no CSV após adicionar ou remover itens.
+- Converte valores numéricos com `Number()` para evitar comparação de strings.
+- Usa o mesmo cálculo de estatísticas, agora com dados do arquivo.
 
 ## Como rodar
 
+- Para executar a versão do Guia 1 (memória):
+
 ```bash
-npm install
+node src/estoque.js
+```
+
+- Para executar a versão do Guia 2 (persistência CSV):
+
+```bash
 npm start
 ```
 
 ## Observação
 
-Os dados não são persistidos. Este projeto é a primeira etapa do integrador e será extendido no Guia 2 para salvar em CSV.
+- `src/estoque.js` é a versão original em memória.
+- `src/index.js` é a versão atualizada que salva e carrega o estoque de `dados/estoque.csv`.
