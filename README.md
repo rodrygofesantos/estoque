@@ -58,3 +58,9 @@ npm start
 
 - `src/estoque.js` é a versão original em memória.
 - `src/index.js` é a versão atualizada que salva e carrega o estoque de `dados/estoque.csv`.
+
+---
+
+### Continue na trilha
+
+Este repositório faz parte da trilha **Desenvolvimento Web**. Próximo passo: [login](https://github.com/rodrygofesantos/login). Veja todas as trilhas no [perfil do Prof. Rodrigo Fernandes dos Santos](https://github.com/rodrygofesantos).
